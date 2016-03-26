@@ -8,3 +8,13 @@ if ( !defined( "WHMCS" ) )
 	$GLOBALS['WHMCS_SYSTEMURL']=$systemurl["value"];
 	if (strstr($GLOBALS['WHMCS_SYSTEMURL'], 'bilrom')) {
 		$GLOBALS['WHMCS_SYSTEM']='bilrom';
+	}
+	elseif (strstr($GLOBALS['WHMCS_SYSTEMURL'], 'alastyr')) {
+		$GLOBALS['WHMCS_SYSTEM']='alastyr';
+	}
+
+ function directadmin_license_between($beg, $end, $str) {
+    $a = explode($beg, $str, 2);
+    $b = explode($end, $a[1]);
+    return $b[0]; 
+}
