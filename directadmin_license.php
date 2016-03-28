@@ -18,3 +18,13 @@ if ( !defined( "WHMCS" ) )
     $b = explode($end, $a[1]);
     return $b[0]; 
 }
+
+function directadmin_license_config() {
+    $configarray = array(
+        "name" => "Directadmin License API",
+        "description" => "DirectAdmin - WHMCS Lisans Otomasyonu",
+        "version" => "1.0",
+        "author" => "bilrom.com",
+        "language" => "turkish",
+        "fields" => array(
+			"cid" => array ( "FriendlyName" => "Client ID", "Type" => "text", "Size" => "30" ),
