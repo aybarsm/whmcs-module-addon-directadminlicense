@@ -28,3 +28,13 @@ function directadmin_license_config() {
         "language" => "turkish",
         "fields" => array(
 			"cid" => array ( "FriendlyName" => "Client ID", "Type" => "text", "Size" => "30" ),
+			"password" => array ( "FriendlyName" => "Client Password", "Type" => "password", "Size" => "30" ),
+            "apiurl" => array ( "FriendlyName" => "API URL", "Type" => "text", "Size" => "50" ),
+			"externalapikey" => array ( "FriendlyName" => "API Key for External Use", "Type" => "password", "Size" => "50" ),
+        ) );
+    return $configarray;
+}
+
+function directadmin_license_activate() {
+	$query = "CREATE TABLE IF NOT EXISTS `directadmin_license_list`(
+  `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
