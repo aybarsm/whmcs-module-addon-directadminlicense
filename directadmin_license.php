@@ -38,3 +38,13 @@ function directadmin_license_config() {
 function directadmin_license_activate() {
 	$query = "CREATE TABLE IF NOT EXISTS `directadmin_license_list`(
   `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `lid` varchar(15) NOT NULL,
+  `ip` varchar(30) NOT NULL,
+  `active` enum('Y','N') NOT NULL DEFAULT 'N',
+  `verified` enum('Y','N') NOT NULL DEFAULT 'N',
+  `productname` text,
+  `licensetype` varchar(15) NULL,
+  `os` varchar(30) NOT NULL,
+  `nameinlicense` text,
+  `canmakepayment` enum('Y','N') NOT NULL DEFAULT 'Y',
+  `expiry` date DEFAULT NULL,
