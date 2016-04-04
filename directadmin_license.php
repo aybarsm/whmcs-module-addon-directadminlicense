@@ -48,3 +48,13 @@ function directadmin_license_activate() {
   `nameinlicense` text,
   `canmakepayment` enum('Y','N') NOT NULL DEFAULT 'Y',
   `expiry` date DEFAULT NULL,
+  `updates` date DEFAULT NULL,
+  `start` date DEFAULT NULL,
+  `hidden` enum('0','1') NOT NULL DEFAULT '0',
+  `licensestatus` enum('0','1','2') NOT NULL DEFAULT '0')";
+	full_query($query);
+}
+
+function directadmin_license_apicall($CallPage, $method='', $data='', $referer=''){
+	$result=mysql_fetch_assoc(mysql_query("select * from tbladdonmodules where module='directadmin_license' and setting='cid'"));
+	$modulesettings["cid"]=$result["value"];
