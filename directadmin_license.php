@@ -58,3 +58,13 @@ function directadmin_license_activate() {
 function directadmin_license_apicall($CallPage, $method='', $data='', $referer=''){
 	$result=mysql_fetch_assoc(mysql_query("select * from tbladdonmodules where module='directadmin_license' and setting='cid'"));
 	$modulesettings["cid"]=$result["value"];
+	$result=mysql_fetch_assoc(mysql_query("select * from tbladdonmodules where module='directadmin_license' and setting='password'"));
+	$modulesettings["cid_password"]=$result["value"];
+	$result=mysql_fetch_assoc(mysql_query("select * from tbladdonmodules where module='directadmin_license' and setting='apiurl'"));
+	$modulesettings["apiurl"]=$result["value"];
+	$ch = curl_init();
+	if ($CallPage == "CreateLicense"){
+		$data.="&id=" . $modulesettings["cid"] . "&password=" . $modulesettings["cid_password"];
+		curl_setopt($ch, CURLOPT_URL, "https://www.directadmin.com/cgi-bin/createlicense");
+	}else {
+		curl_setopt($ch, CURLOPT_URL, $modulesettings["apiurl"] . $CallPage);
