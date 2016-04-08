@@ -68,3 +68,13 @@ function directadmin_license_apicall($CallPage, $method='', $data='', $referer='
 		curl_setopt($ch, CURLOPT_URL, "https://www.directadmin.com/cgi-bin/createlicense");
 	}else {
 		curl_setopt($ch, CURLOPT_URL, $modulesettings["apiurl"] . $CallPage);
+		curl_setopt($ch, CURLOPT_USERPWD, $modulesettings["cid"] . ":" . $modulesettings["cid_password"]);
+	}
+	
+	curl_setopt($ch, CURLOPT_TIMEOUT, 100);
+	curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+	if ($referer != ""){
+		curl_setopt($ch, CURLOPT_REFERER, $referer);
+	}
+	if ($method == "POST"){
+		curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
