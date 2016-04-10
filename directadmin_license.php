@@ -78,3 +78,13 @@ function directadmin_license_apicall($CallPage, $method='', $data='', $referer='
 	}
 	if ($method == "POST"){
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+		curl_setopt($ch, CURLOPT_POST, 1);
+	}
+	$sonuc=curl_exec($ch);
+	if (!empty($sonuc)){
+		curl_close($ch);
+	}else {
+		$sonuc="HATA: " . curl_error($ch);
+	}
+	return $sonuc;
+}
