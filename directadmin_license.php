@@ -88,3 +88,13 @@ function directadmin_license_apicall($CallPage, $method='', $data='', $referer='
 	}
 	return $sonuc;
 }
+
+function directadmin_license_deactivate() {
+}
+
+function directadmin_license_upgrade( $vars ) {
+}
+
+function directadmin_license_updateip($lid, $newip, $api) {
+	$apiresult="";
+	$license=mysql_fetch_assoc(mysql_query("select * from directadmin_license_list where lid='" . $lid . "'"));
