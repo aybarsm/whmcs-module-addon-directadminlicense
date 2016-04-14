@@ -98,3 +98,13 @@ function directadmin_license_upgrade( $vars ) {
 function directadmin_license_updateip($lid, $newip, $api) {
 	$apiresult="";
 	$license=mysql_fetch_assoc(mysql_query("select * from directadmin_license_list where lid='" . $lid . "'"));
+	if ($newip == $license["ip"]){
+		$apiresult="result=ERR&reason=ip_is_same";
+		$GLOBALS["donusmesaji"]="HATA - IP Guncelleme: Girilen IP bilgisi, eski IP bilgisi ile ayni. Degisiklik gerceklestirilmedi!";
+	}
+	$checkip=explode(".", $newip);
+	if (!is_array($checkip)){
+		$apiresult="result=ERR&reason=invalid_ip";
+		$GLOBALS["donusmesaji"]="HATA - IP Guncelleme: Gecersiz IP bilgisi. Degisiklik gerceklestirilmedi!";
+	}elseif (count($checkip) != 4){
+		$apiresult="result=ERR&reason=invalid_ip";
