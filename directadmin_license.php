@@ -108,3 +108,13 @@ function directadmin_license_updateip($lid, $newip, $api) {
 		$GLOBALS["donusmesaji"]="HATA - IP Guncelleme: Gecersiz IP bilgisi. Degisiklik gerceklestirilmedi!";
 	}elseif (count($checkip) != 4){
 		$apiresult="result=ERR&reason=invalid_ip";
+		$GLOBALS["donusmesaji"]="HATA - IP Guncelleme: Gecersiz IP bilgisi. Degisiklik gerceklestirilmedi!";
+	}
+	
+	if (empty($GLOBALS["donusmesaji"])){
+		$sonuc=directadmin_license_apicall("special.php?lid=" . $lid, "POST", "saveip=PleaseUpdateIP&ip=" . $newip);
+		if (strstr($sonuc, "error=0")){
+			$GLOBALS["donusmesaji"]="OK : " . $lid . " ID'li lisans IP'si " . $newip . " olarak degistirildi.";
+			$apiresult="result=OK&reason=success";
+			mysql_query("update directadmin_license_list set ip='" . $newip . "' where lid='" . $lid . "'");
+		}else {
