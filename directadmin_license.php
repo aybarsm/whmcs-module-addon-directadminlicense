@@ -118,3 +118,13 @@ function directadmin_license_updateip($lid, $newip, $api) {
 			$apiresult="result=OK&reason=success";
 			mysql_query("update directadmin_license_list set ip='" . $newip . "' where lid='" . $lid . "'");
 		}else {
+			$apiresult="result=ERR&reason=api_error-" . $sonuc;
+			$GLOBALS["donusmesaji"]="HATA - API HATASI: " . $sonuc;
+		}
+	}
+	
+	if ($api == "1"){
+		return $apiresult;
+	}else {
+		return $GLOBALS["donusmesaji"];
+	}
