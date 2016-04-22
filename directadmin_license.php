@@ -128,3 +128,13 @@ function directadmin_license_updateip($lid, $newip, $api) {
 	}else {
 		return $GLOBALS["donusmesaji"];
 	}
+}
+
+function directadmin_license_updateos($lid, $os, $api) {
+	$apiresult="";
+	
+	if (empty($GLOBALS["donusmesaji"])){
+		$sonuc=directadmin_license_apicall("special.php?lid=" . $lid, "POST", "saveos=PleaseUpdateOS&os=" . $os);
+		if (strstr($sonuc, "error=0")){
+			$GLOBALS["donusmesaji"]="OK : " . $lid . " ID'li lisans OS bilgisi " . $os . " olarak degistirildi.";
+			$apiresult="result=OK&reason=success";
