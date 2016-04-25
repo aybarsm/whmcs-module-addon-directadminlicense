@@ -138,3 +138,13 @@ function directadmin_license_updateos($lid, $os, $api) {
 		if (strstr($sonuc, "error=0")){
 			$GLOBALS["donusmesaji"]="OK : " . $lid . " ID'li lisans OS bilgisi " . $os . " olarak degistirildi.";
 			$apiresult="result=OK&reason=success";
+			mysql_query("update directadmin_license_list set os='" . $os . "' where lid='" . $lid . "'");
+		}else {
+			$apiresult="result=ERR&reason=api_error-" . $sonuc;
+			$GLOBALS["donusmesaji"]="HATA - API HATASI: " . $sonuc;
+		}
+	}
+	
+	if ($api == "1"){
+		return $apiresult;
+	}else {
