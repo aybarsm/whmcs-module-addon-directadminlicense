@@ -148,3 +148,13 @@ function directadmin_license_updateos($lid, $os, $api) {
 	if ($api == "1"){
 		return $apiresult;
 	}else {
+		return $GLOBALS["donusmesaji"];
+	}
+}
+
+function directadmin_license_createlicense($ip, $hostname, $os, $pid, $name, $api) {
+	$apiresult="";
+	if ($ip == "" || $hostname == "" || $os == "" || $pid == ""){
+		$apiresult="result=ERR&reason=parameters_are_wrong";
+		$GLOBALS["donusmesaji"]="HATA - Yeni Lisans: Parametreler hatali!";
+	}else{
