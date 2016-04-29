@@ -158,3 +158,13 @@ function directadmin_license_createlicense($ip, $hostname, $os, $pid, $name, $ap
 		$apiresult="result=ERR&reason=parameters_are_wrong";
 		$GLOBALS["donusmesaji"]="HATA - Yeni Lisans: Parametreler hatali!";
 	}else{
+		$checkip=explode(".", $ip);
+		if (!is_array($checkip)){
+			$apiresult="result=ERR&reason=invalid_ip";
+			$GLOBALS["donusmesaji"]="HATA - Yeni Lisans: Gecersiz IP bilgisi. Yeni lisans olusuturulmadi!";
+		}elseif (count($checkip) != 4){
+			$apiresult="result=ERR&reason=invalid_ip";
+			$GLOBALS["donusmesaji"]="HATA - Yeni Lisans: Gecersiz IP bilgisi. Yeni lisans olusuturulmadi!";
+		}else {
+			$license=mysql_query("select * from directadmin_license_list where ip='" . $ip . "' and expiry > NOW() - INTERVAL 2 DAY");
+			if (mysql_num_rows($license) != 0){
