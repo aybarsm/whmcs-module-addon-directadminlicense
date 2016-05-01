@@ -168,3 +168,13 @@ function directadmin_license_createlicense($ip, $hostname, $os, $pid, $name, $ap
 		}else {
 			$license=mysql_query("select * from directadmin_license_list where ip='" . $ip . "' and expiry > NOW() - INTERVAL 2 DAY");
 			if (mysql_num_rows($license) != 0){
+				$apiresult="result=ERR&reason=license_exists_for_ip";
+				$GLOBALS["donusmesaji"]="HATA - Yeni Lisans: $ip ye tanımlı lisans mevcut!";
+			}
+		}
+	}
+	
+	if ($name=""){
+		$name=$GLOBALS['WHMCS_SYSTEM'];
+	}
+		
