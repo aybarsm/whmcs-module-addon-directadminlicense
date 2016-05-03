@@ -178,3 +178,13 @@ function directadmin_license_createlicense($ip, $hostname, $os, $pid, $name, $ap
 		$name=$GLOBALS['WHMCS_SYSTEM'];
 	}
 		
+	if (empty($GLOBALS["donusmesaji"])){
+		$postdata="api=1&payment=balance&pass1=Pass&pass2=Pass&username=admin&email=admin@" . $GLOBALS['WHMCS_SYSTEM']. ".com&admin_pass1=Pass&admin_pass2=Pass";
+		$postdata.="&ns1=ns1." . $GLOBALS['WHMCS_SYSTEM']. ".com&ns2=ns2." . $GLOBALS['WHMCS_SYSTEM']. ".com&ns_on_server=yes&ns1ip=0.0.0.0&ns2ip=0.0.0.0";
+		$postdata.="&ip=" . $ip . "&domain=" . $hostname . "&os=" . $os . "&pid=" . $pid . "&name=" . $name;
+		$sonuc=directadmin_license_apicall("CreateLicense", "POST", $postdata, "https://www.directadmin.com/clients/createlicense.php");
+		if (strstr($sonuc, "error=0")){
+			$apiresult="result=OK&reason=success";
+			directadmin_license_synchronizelicenses();
+		}else {
+			$apiresult="result=ERR&reason=api_error-" . $sonuc;
