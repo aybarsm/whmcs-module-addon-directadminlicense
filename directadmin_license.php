@@ -188,3 +188,13 @@ function directadmin_license_createlicense($ip, $hostname, $os, $pid, $name, $ap
 			directadmin_license_synchronizelicenses();
 		}else {
 			$apiresult="result=ERR&reason=api_error-" . $sonuc;
+			$GLOBALS["donusmesaji"]="HATA - API HATASI: " . $sonuc;
+		}
+		directadmin_license_synchronizelicenses();
+	}
+	if ($api == "1"){
+		return $apiresult;
+	}else {
+		return $GLOBALS["donusmesaji"];
+	}
+}
