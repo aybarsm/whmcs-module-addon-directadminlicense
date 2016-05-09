@@ -198,3 +198,13 @@ function directadmin_license_createlicense($ip, $hostname, $os, $pid, $name, $ap
 		return $GLOBALS["donusmesaji"];
 	}
 }
+
+function directadmin_license_getoslist() {
+	$sonuc=directadmin_license_apicall("os_list.php?active=yes", "GET");
+	$sonucarr=explode(PHP_EOL, $sonuc);
+	$oslist='<select name="os" id="os">';
+	foreach($sonucarr as $value){
+		if (!empty($value)){
+			$osdet=explode("=", $value);
+			$oslist.='<option value="' . $osdet[0] . '">' . $osdet[1] . '</option>';
+		}
