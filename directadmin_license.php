@@ -208,3 +208,13 @@ function directadmin_license_getoslist() {
 			$osdet=explode("=", $value);
 			$oslist.='<option value="' . $osdet[0] . '">' . $osdet[1] . '</option>';
 		}
+	}
+	$oslist.='</select>';
+	return $oslist;
+}
+
+function directadmin_license_productlist() {
+	$sonuc=directadmin_license_apicall("products.php", "GET");
+	$sonuc=trim($sonuc);
+	$sonucarr=explode(PHP_EOL, $sonuc);
+	$productlist='<select name="pid" id="pid">';
