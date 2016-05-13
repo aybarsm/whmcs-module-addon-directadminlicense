@@ -218,3 +218,12 @@ function directadmin_license_productlist() {
 	$sonuc=trim($sonuc);
 	$sonucarr=explode(PHP_EOL, $sonuc);
 	$productlist='<select name="pid" id="pid">';
+	foreach($sonucarr as $value){
+		if (!empty($value)){
+			$productdet=explode("=", $value);
+			$productlist.='<option value="' . $productdet[0] . '">' . $productdet[1] . '</option>';
+		}
+	}
+	$productlist.='</select>';
+	return $productlist;
+}
