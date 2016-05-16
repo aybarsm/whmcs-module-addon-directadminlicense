@@ -227,3 +227,14 @@ function directadmin_license_productlist() {
 	$productlist.='</select>';
 	return $productlist;
 }
+
+function directadmin_license_synchronizelicenses() {
+	$sonuc=directadmin_license_apicall("list.php", "GET");
+	$sonucarr=explode(PHP_EOL, $sonuc);
+		for ($i = 0, $size = count($sonucarr)-1; $i < $size; $i++) {
+			$licensearr=explode("&", $sonucarr[$i]);
+				foreach ($licensearr as $licensedet) {
+					$licensedetarr=explode("=", $licensedet);
+					$license[$licensedetarr[0]]=$licensedetarr[1];
+				}
+			$result=mysql_query("select * from directadmin_license_list where lid='" . $license["lid"] . "'");
