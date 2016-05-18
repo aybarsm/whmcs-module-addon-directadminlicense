@@ -238,3 +238,13 @@ function directadmin_license_synchronizelicenses() {
 					$license[$licensedetarr[0]]=$licensedetarr[1];
 				}
 			$result=mysql_query("select * from directadmin_license_list where lid='" . $license["lid"] . "'");
+				if (!mysql_num_rows($result) > 0){
+					$sorgu="INSERT INTO directadmin_license_list (lid, ip, active, verified, productname, expiry, updates, start, os, nameinlicense, canmakepayment, licensestatus) VALUES 
+					(
+					'" . $license["lid"] . "', 
+					'" . $license["ip"] . "', 
+					'" . $license["active"] . "', 
+					'" . $license["verified"] . "', 
+					'" . $license["productname"] . "', 
+					'" . date("Y-m-d", $license["expiry"]) . "', 
+					'" . date("Y-m-d", $license["updates"]) . "', 
