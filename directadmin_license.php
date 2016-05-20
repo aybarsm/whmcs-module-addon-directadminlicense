@@ -248,3 +248,13 @@ function directadmin_license_synchronizelicenses() {
 					'" . $license["productname"] . "', 
 					'" . date("Y-m-d", $license["expiry"]) . "', 
 					'" . date("Y-m-d", $license["updates"]) . "', 
+					'" . date("Y-m-d", $license["start"]) . "', 
+					'" . $license["os"] . "', 
+					'" . $license["nameinlicense"] . "', 
+					'" . $license["canmakepayment"] . "', 
+					'1'
+					)";
+				}else {
+					$sorgu="UPDATE directadmin_license_list SET
+					ip='" . $license["ip"] . "', 
+					active='" . $license["active"] . "', 
