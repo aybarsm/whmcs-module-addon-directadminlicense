@@ -258,3 +258,13 @@ function directadmin_license_synchronizelicenses() {
 					$sorgu="UPDATE directadmin_license_list SET
 					ip='" . $license["ip"] . "', 
 					active='" . $license["active"] . "', 
+					verified='" . $license["verified"] . "', 
+					productname='" . $license["productname"] . "', 
+					expiry='" . date("Y-m-d", $license["expiry"]) . "', 
+					updates='" . date("Y-m-d", $license["updates"]) . "', 
+					start='" . date("Y-m-d", $license["start"]) . "', 
+					os='" . $license["os"] . "', 
+					nameinlicense='" . $license["nameinlicense"] . "', 
+					canmakepayment='" . $license["canmakepayment"] . "'
+					where lid='" . $license["lid"] . "'";
+				}
