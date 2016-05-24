@@ -268,3 +268,13 @@ function directadmin_license_synchronizelicenses() {
 					canmakepayment='" . $license["canmakepayment"] . "'
 					where lid='" . $license["lid"] . "'";
 				}
+				mysql_query($sorgu);
+		}
+}
+
+function directadmin_license_output( $vars ) {
+	if ($_POST["islem"] == "LisansSenkron"){
+		directadmin_license_synchronizelicenses();
+	}elseif ($_POST["islem"] == "DurumGuncelle"){
+		$sorgu="update directadmin_license_list set licensestatus='" . $_POST["licensestatus"] . "' where lid='" . $_POST["lid"] . "'";
+		mysql_query($sorgu);
