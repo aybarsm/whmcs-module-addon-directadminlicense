@@ -278,3 +278,13 @@ function directadmin_license_output( $vars ) {
 	}elseif ($_POST["islem"] == "DurumGuncelle"){
 		$sorgu="update directadmin_license_list set licensestatus='" . $_POST["licensestatus"] . "' where lid='" . $_POST["lid"] . "'";
 		mysql_query($sorgu);
+	}elseif ($_POST["islem"] == "IPGuncelle"){
+		echo '
+		<div align="center"><table width="25%" border="0">
+		<form action="addonmodules.php?module=directadmin_license" method="post">
+  <tr>
+    <td width="30%" align="left">LID</td>
+    <td align="left">' . $_POST["lid"] . '</td>
+  </tr>
+  <tr>
+    <td width="30%" align="left">IP</td>
