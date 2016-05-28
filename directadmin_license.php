@@ -288,3 +288,13 @@ function directadmin_license_output( $vars ) {
   </tr>
   <tr>
     <td width="30%" align="left">IP</td>
+    <td align="left"><input name="ip" type="text" size="30" value="' . $_POST["ip"] . '"/></td>
+  </tr>
+    <tr>
+    <td width="30%" align="left">&nbsp;</td>
+    <td align="left"><input type="submit" name="button" id="button" value="Update IP" /></td>
+  </tr>
+</table>
+<input name="lid" id="lid" type="hidden" value="' . $_POST["lid"] . '" />
+<input name="islem" id="islem" type="hidden" value="IPGuncelleAPI" />
+</form>
