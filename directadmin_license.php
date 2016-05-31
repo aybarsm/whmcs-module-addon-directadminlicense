@@ -298,3 +298,13 @@ function directadmin_license_output( $vars ) {
 <input name="lid" id="lid" type="hidden" value="' . $_POST["lid"] . '" />
 <input name="islem" id="islem" type="hidden" value="IPGuncelleAPI" />
 </form>
+</div><br><br>';
+	} elseif ($_POST["islem"] == "IPGuncelleAPI"){
+		directadmin_license_updateip($_POST["lid"], $_POST["ip"]);
+	}elseif ($_POST["islem"] == "YeniLisans"){
+	echo '
+		<div align="center"><table width="25%" border="0">
+		<form action="addonmodules.php?module=directadmin_license" method="post">
+  <tr>
+    <td width="30%" align="left">IP</td>
+    <td align="left"><input name="ip" type="text" size="30"/></td>
