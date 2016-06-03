@@ -308,3 +308,13 @@ function directadmin_license_output( $vars ) {
   <tr>
     <td width="30%" align="left">IP</td>
     <td align="left"><input name="ip" type="text" size="30"/></td>
+  </tr>
+    <tr>
+    <td width="30%" align="left">Hostname</td>
+    <td align="left"><input name="hostname"" type="text" size="30"/></td>
+  </tr>
+  <tr>
+    <td width="30%" align="left">License Name</td>
+    <td align="left"><input name="licensename"" type="text" size="30"/></td>
+  </tr>
+      <tr>
