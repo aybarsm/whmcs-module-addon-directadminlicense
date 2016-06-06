@@ -318,3 +318,13 @@ function directadmin_license_output( $vars ) {
     <td align="left"><input name="licensename"" type="text" size="30"/></td>
   </tr>
       <tr>
+    <td width="30%" align="left">OS</td>
+    <td align="left">' . directadmin_license_getoslist() . '</td>
+  </tr>
+  <tr>
+    <td width="30%" align="left">Product Type</td>
+    <td align="left">' . directadmin_license_productlist() . '</td>
+  </tr>
+  <tr>
+    <td width="30%" align="left">&nbsp;</td>
+    <td align="left">&nbsp;</td>
