@@ -328,3 +328,13 @@ function directadmin_license_output( $vars ) {
   <tr>
     <td width="30%" align="left">&nbsp;</td>
     <td align="left">&nbsp;</td>
+  </tr>
+    <tr>
+    <td width="30%" align="left">&nbsp;</td>
+    <td align="left"><input type="submit" name="button" id="button" value="Yeni Lisans Oluştur" /></td>
+  </tr>
+</table>
+<input name="islem" id="islem" type="hidden" value="YeniLisansAPI" />
+</form>
+</div><br><br>';
+	}elseif ($_POST["islem"] == "YeniLisansAPI"){
