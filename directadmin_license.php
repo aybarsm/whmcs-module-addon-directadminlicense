@@ -338,3 +338,13 @@ function directadmin_license_output( $vars ) {
 </form>
 </div><br><br>';
 	}elseif ($_POST["islem"] == "YeniLisansAPI"){
+		directadmin_license_createlicense($_POST["ip"], $_POST["hostname"], $_POST["os"], $_POST["pid"], $_POST["licensename"]);
+	}
+	
+	
+	if (!empty($GLOBALS["donusmesaji"])){
+		echo '<div align="center"><font color="#FF0000"><b>' . $GLOBALS["donusmesaji"] . '</b></font></div><br><br>';
+		$GLOBALS["donusmesaji"]="";
+	}
+	echo '
+	<script type="text/javascript">
