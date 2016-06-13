@@ -348,3 +348,12 @@ function directadmin_license_output( $vars ) {
 	}
 	echo '
 	<script type="text/javascript">
+	function FormSubmit(action, lid, ip) {
+		document.islemgonder.islem.value = action;
+		document.islemgonder.lid.value = lid;
+		document.islemgonder.ip.value = ip;
+		document.islemgonder.submit();
+		}
+	</script>
+	<table width="100%" border="0">
+      <tr>
