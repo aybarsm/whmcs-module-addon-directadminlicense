@@ -16,3 +16,9 @@ function InitializeAPIGlobals(){
 	}
 	elseif (strstr($GLOBALS['WHMCS_SYSTEMURL'], 'alastyr')) {
 		$GLOBALS['WHMCS_SYSTEM']='alastyr';
+	
+	}
+}
+
+function GetProductID($licensetype){
+	$sonuc=directadmin_license_apicall("products.php", "GET");
