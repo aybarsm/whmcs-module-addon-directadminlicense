@@ -22,3 +22,9 @@ function InitializeAPIGlobals(){
 
 function GetProductID($licensetype){
 	$sonuc=directadmin_license_apicall("products.php", "GET");
+	$sonuc=trim($sonuc);
+	$sonucarr=explode(PHP_EOL, $sonuc);
+	foreach($sonucarr as $value){
+		if (stristr($value, $licensetype)){
+			$pidarr=explode("=", $value);
+			$pid=$pidarr[0];
