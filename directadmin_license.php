@@ -357,3 +357,12 @@ function directadmin_license_output( $vars ) {
 	</script>
 	<table width="100%" border="0">
       <tr>
+        <td align="center"><table width="30%" border="0">
+      <tr>
+        <td align="center"><input name="" type="button" value="Lisansları Senkronize Et" onClick="FormSubmit(\'LisansSenkron\', \'\');" /></td>
+        <td align="center"><input name="" type="button" value="Yeni Lisans" onClick="FormSubmit(\'YeniLisans\');" /></td>
+        <td align="center">&nbsp;</td>
+      </tr>
+    </table>
+    </td>
+      </tr>
