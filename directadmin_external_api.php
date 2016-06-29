@@ -28,3 +28,9 @@ function GetProductID($licensetype){
 		if (stristr($value, $licensetype)){
 			$pidarr=explode("=", $value);
 			$pid=$pidarr[0];
+		}
+	}
+	return $pid;
+}
+
+if ($apikey == $_GET["apikey"]){
