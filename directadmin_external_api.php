@@ -34,3 +34,9 @@ function GetProductID($licensetype){
 }
 
 if ($apikey == $_GET["apikey"]){
+	InitializeAPIGlobals();
+	$p=$_GET["p"];
+	if ($p == "new_license"){
+		$licensetype=$_POST["licensetype"];
+		$os=$_POST["os"];
+		$hostname=$_POST["hostname"];
