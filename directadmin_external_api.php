@@ -40,3 +40,9 @@ if ($apikey == $_GET["apikey"]){
 		$licensetype=$_POST["licensetype"];
 		$os=$_POST["os"];
 		$hostname=$_POST["hostname"];
+		$name=$GLOBALS['WHMCS_SYSTEM'];
+		$serviceid=$_POST["serviceid"];
+		$licenseip=$_POST["ip"];
+		$params=ModuleBuildParams($serviceid);
+		$pid=GetProductID($licensetype);
+		$sorgu=mysql_query("select * from directadmin_license_list where licensestatus='0' limit 1");
