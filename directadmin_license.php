@@ -366,3 +366,12 @@ function directadmin_license_output( $vars ) {
     </table>
     </td>
       </tr>
+	   <tr>
+        <td align="center">&nbsp;</td>
+      </tr>
+      <tr>
+        <td align="center"><table width="100%" border="0">
+  <tr>
+	<td align="left"><b>ID</b></td>
+    <td align="left"><b>LID</b></td>
+    <td align="left"><b>IP</b></td>

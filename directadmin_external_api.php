@@ -46,3 +46,9 @@ if ($apikey == $_GET["apikey"]){
 		$params=ModuleBuildParams($serviceid);
 		$pid=GetProductID($licensetype);
 		$sorgu=mysql_query("select * from directadmin_license_list where licensestatus='0' limit 1");
+		if (mysql_num_rows($sorgu) > 0){
+			$license=mysql_fetch_assoc($sorgu);
+				$sonuc=directadmin_license_updateip($license["lid"], $licenseip, "1");
+			if (strstr($sonuc, "result=OK")){
+				mysql_query("update directadmin_license_list set licensestatus='1' where lid='" . $license["lid"] . "'");
+				$sonuc=directadmin_license_updateos($license["lid"], $os, "1");
