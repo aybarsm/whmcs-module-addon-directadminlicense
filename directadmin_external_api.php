@@ -52,3 +52,9 @@ if ($apikey == $_GET["apikey"]){
 			if (strstr($sonuc, "result=OK")){
 				mysql_query("update directadmin_license_list set licensestatus='1' where lid='" . $license["lid"] . "'");
 				$sonuc=directadmin_license_updateos($license["lid"], $os, "1");
+			}
+		}else{
+			$sonuc=directadmin_license_createlicense($licenseip, $hostname, $os, $pid, $name, "1");
+		}
+		$lisansson=mysql_fetch_assoc(mysql_query("select * from directadmin_license_list where ip='" . $licenseip . "'"));
+		$sonuc.="result=OK&reason=success&p=$p&licensetype=$licensetype&serviceid=$serviceid&licenseip=$licenseip&lid=" . $lisansson["lid"];
