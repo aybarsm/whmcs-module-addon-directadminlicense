@@ -375,3 +375,12 @@ function directadmin_license_output( $vars ) {
 	<td align="left"><b>ID</b></td>
     <td align="left"><b>LID</b></td>
     <td align="left"><b>IP</b></td>
+    <td align="left"><b>Active</b></td>
+    <td align="left"><b>Verified</b></td>
+    <td align="left"><b>Product Name</b></td>
+    <td align="left"><b>Expiry</b></td>
+    <td align="left"><b>Updates</b></td>
+    <td align="left"><b>Start</b></td>
+    <td align="left"><b>OS</b></td>
+	<td align="left"><b>Name</b></td>
+    <td align="left"><b>Payable</b></td>
