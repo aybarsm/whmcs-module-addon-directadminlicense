@@ -384,3 +384,12 @@ function directadmin_license_output( $vars ) {
     <td align="left"><b>OS</b></td>
 	<td align="left"><b>Name</b></td>
     <td align="left"><b>Payable</b></td>
+	<td align="center"><b>Change Status</b></td>
+	<td align="center"><b>Process</b></td>
+  </tr>';
+  $result=mysql_query("select * from directadmin_license_list where hidden='0' order by expiry asc");
+  if (mysql_num_rows($result) == 0){
+	  echo '<tr align="center"><td align="center"><b>Kayıtlı lisans bulunamadı.</b></td></tr>';
+  } else {
+	  $bgsay=0;
+	   while($row = mysql_fetch_array($result)) {
