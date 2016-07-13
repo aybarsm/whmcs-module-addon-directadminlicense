@@ -393,3 +393,12 @@ function directadmin_license_output( $vars ) {
   } else {
 	  $bgsay=0;
 	   while($row = mysql_fetch_array($result)) {
+       echo '
+  <tr ' . ($bgsay == 1 ? 'style="background-color: #CCC;" onclick="this.style.backgroundColor=\'#CCC\'"' : 'onclick="this.style.backgroundColor=\'\'"') . ' ondblclick="this.style.backgroundColor=\'#D9DAFF\';">
+	<td align="left">' . $row["id"] . '</td>
+    <td align="left">' . $row["lid"] . '</td>
+    <td align="left">' . $row["ip"] . '</td>
+    <td align="left">' . ($row["active"] == "Y" ? 'Yes' : 'No') . '</td>
+    <td align="left">' . ($row["verified"] == "Y" ? 'Yes' : 'No') . '</td>
+    <td align="left">';
+	if (strstr($row["productname"], "per month Internal")){
