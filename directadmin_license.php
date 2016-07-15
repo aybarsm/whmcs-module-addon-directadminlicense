@@ -402,3 +402,12 @@ function directadmin_license_output( $vars ) {
     <td align="left">' . ($row["verified"] == "Y" ? 'Yes' : 'No') . '</td>
     <td align="left">';
 	if (strstr($row["productname"], "per month Internal")){
+		echo "Dedicated - Monthly";
+	} elseif (strstr($row["productname"], "Code 500")){ 
+		echo "VPS/VDS - Monthly";
+	} elseif (strstr($row["productname"], "Internal Lifetime")){ 
+		echo "Lifetime";
+	} elseif (strstr($row["productname"], "Suspended")){ 
+		echo "Suspended";
+	} else {
+		echo $row["productname"];
