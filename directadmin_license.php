@@ -411,3 +411,12 @@ function directadmin_license_output( $vars ) {
 		echo "Suspended";
 	} else {
 		echo $row["productname"];
+	}
+	echo '</td>
+    <td align="left">' . date("d.m.Y", strtotime($row["expiry"])) . '</td>
+    <td align="left">' . date("d.m.Y", strtotime($row["updates"])) . '</td>
+    <td align="left">' . date("d.m.Y", strtotime($row["start"])) . '</td>
+    <td align="left">' . $row["os"] . '</td>
+	<td align="left">' . $row["nameinlicense"] . '</td>
+    <td align="left">' . ($row["canmakepayment"] == "Y" ? 'Yes' : 'No') . '</td>
+	<form action="addonmodules.php?module=directadmin_license&p=islem&method=post" method="post">
