@@ -58,3 +58,9 @@ if ($apikey == $_GET["apikey"]){
 		}
 		$lisansson=mysql_fetch_assoc(mysql_query("select * from directadmin_license_list where ip='" . $licenseip . "'"));
 		$sonuc.="result=OK&reason=success&p=$p&licensetype=$licensetype&serviceid=$serviceid&licenseip=$licenseip&lid=" . $lisansson["lid"];
+		print $sonuc;
+	}
+}else {
+	echo 'Wrong api key!';
+}
+?>
