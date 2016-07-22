@@ -420,3 +420,12 @@ function directadmin_license_output( $vars ) {
 	<td align="left">' . $row["nameinlicense"] . '</td>
     <td align="left">' . ($row["canmakepayment"] == "Y" ? 'Yes' : 'No') . '</td>
 	<form action="addonmodules.php?module=directadmin_license&p=islem&method=post" method="post">
+	<td align="center"><select name="licensestatus" id="licensestatus" onchange="this.form.submit()">
+    <option value="0"' . ($row["licensestatus"] == "0" ? 'selected="selected"' : "") . '>Free</option>
+    <option value="1"' . ($row["licensestatus"] == "1" ? 'selected="selected"' : "") . '>In Use</option>
+    <option value="2"' . ($row["licensestatus"] == "2" ? 'selected="selected"' : "") . '>Reserved</option>
+    </select></td>
+	<input name="lid" id="lid" type="hidden" value="' . $row["lid"] . '" />
+	<input name="islem" id="islem" type="hidden" value="DurumGuncelle" />
+	</form>
+	<td align="center"><select name="lidislem" id="lidislem" onChange="FormSubmit(this.options[this.selectedIndex].value, \'' . $row["lid"] . '\', \'' . $row["ip"] . '\');">
