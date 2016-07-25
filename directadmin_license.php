@@ -429,3 +429,12 @@ function directadmin_license_output( $vars ) {
 	<input name="islem" id="islem" type="hidden" value="DurumGuncelle" />
 	</form>
 	<td align="center"><select name="lidislem" id="lidislem" onChange="FormSubmit(this.options[this.selectedIndex].value, \'' . $row["lid"] . '\', \'' . $row["ip"] . '\');">
+    <option value="">&nbsp;</option>
+    <option value="IPGuncelle">Update IP</option>
+    </select></td>
+  </tr>';
+	if ($bgsay == 1) {
+		$bgsay=0;
+	}else {
+		$bgsay=1;
+	}
