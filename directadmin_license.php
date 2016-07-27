@@ -438,3 +438,11 @@ function directadmin_license_output( $vars ) {
 	}else {
 		$bgsay=1;
 	}
+	   }
+  }
+  echo'
+  </table></td>
+      </tr>
+    </table>
+	<form action="addonmodules.php?module=directadmin_license" method="post" name="islemgonder"><input name="islem" id="islem" type="hidden" value="" /><input name="lid" id="lid" type="hidden" value="" /><input name="ip" id="ip" type="hidden" value="" /></form>';
+}
